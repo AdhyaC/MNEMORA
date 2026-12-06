@@ -6,10 +6,6 @@ MNEMORA is a conversational AI Chief of Staff that unifies your **calendar, inbo
 
 > *Less managing your life. More living it.*
 
-## Live Demo
-- **Deployed App:** [<your-deployed-url>](<your-deployed-url>)
-- **Backend:** Hosted on **n8n Cloud** (`MNEMORA Agents` active production workflow)
-
 ---
 
 ## Key Features
@@ -29,7 +25,7 @@ MNEMORA is a conversational AI Chief of Staff that unifies your **calendar, inbo
 ```text
 React + Vite Dashboard (Command Bar, Live Panels & Approval Modal)
   │
-  ▼  POST
+  ▼  POST (via Vite /n8n proxy)
 n8n Cloud Webhook (MNEMORA Agents)
   │
   ▼  Intent & Slot Classification
@@ -95,13 +91,16 @@ npm install
 Create a `.env` file in the project root (next to `package.json`):
 
 ```env
+# Use /webhook/ for active production workflows, or /webhook-test/ while testing in n8n editor
 VITE_N8N_WEBHOOK_URL=/n8n/webhook/mnemora
 VITE_N8N_APPROVE_URL=/n8n/webhook/mnemora-approve
 VITE_USER_ID=user-1
 VITE_AUTO_LOAD=true
 ```
 
-### 3. Verify Vite Proxy (for local dev)
+> **Note:** If you are using `/n8n/webhook-test/mnemora` in the n8n editor, set `VITE_AUTO_LOAD=false` and click **Execute workflow** in n8n before each request.
+
+### 3. Verify Vite Proxy
 In `vite.config.js`, ensure the `/n8n` proxy `target` points to your n8n Cloud instance:
 
 ```js
@@ -114,11 +113,10 @@ proxy: {
 }
 ```
 
-### 4. Run Locally or Build for Production
-```bash
-# Local dev
-npm run dev
-
-# Production build
-npm run build
-```
+### 4. Activate Backend & Run Frontend
+1. Import `backend/MNEMORA Agents.json` into n8n Cloud and toggle the workflow **Active** (if using `/webhook/mnemora`).
+2. Start the React dev server:
+   ```bash
+   npm run dev
+   ```
+3. Open `http://localhost:5173` in your browser.
