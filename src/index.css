@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;700&display=swap');
+
+:root {
+  --bg: #eaf4f7;
+  --card: #ffffff;
+  --line: #d6e8ec;
+  --text: #1f3d42;
+  --muted: #5d7f85;
+  --teal: #367074;
+  --cyan: #5bc5cf;
+  --mint: #94dcd2;
+  --tint: #e3f3f5;
+  --danger: #b64b4b;
+  --warn: #a8741a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #dff0f4 0%, #eaf4f7 220px);
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  margin: 0;
+}
+
+h4 {
+  margin: 18px 0 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+p {
+  line-height: 1.5;
+}
+
+a {
+  color: var(--teal);
+}
